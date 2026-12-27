@@ -483,6 +483,119 @@ body{word-break:keep-all;overflow-wrap:break-word}
 }
 
 </style>
+<style id="ux3-css">
+/* ═════════ jellypop ux3 (2026-12-27): 오터치 방지 · 전체화면 · 가구 목록 탭 ═════════ */
+/* 1) 오터치 방지: 상단 아이콘 버튼 최소 44px 히트영역 + ←/×·사운드/× 안전 간격 */
+.icon-btn{width:44px;height:44px}
+.icon-btn svg{width:21px;height:21px}
+#topbar{gap:8px}
+.top-right{gap:8px}
+#exitBtn{margin-left:8px}
+@media (max-height:700px) and (orientation:portrait){
+  #topbar{min-height:46px}
+  .icon-btn{width:44px;height:44px}
+  .icon-btn svg{width:21px;height:21px}
+}
+@media (orientation:landscape) and (max-height:540px){
+  #topbar{min-height:46px}
+  .icon-btn{width:44px;height:44px}
+  .icon-btn svg{width:20px;height:20px}
+  .level-chip{height:38px}
+  #exitBtn{margin-left:10px}
+}
+@media (max-width:380px){
+  #topbar{gap:6px}
+  .top-right{gap:6px}
+  .brand b{font-size:21px}
+  .brand small{letter-spacing:2.4px}
+  #exitBtn{margin-left:6px}
+}
+/* 2) 전체화면 토글 (인게임 상단) */
+.fs-btn{position:absolute;top:2px;right:2px;z-index:6;min-width:88px;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 14px 0 12px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(84,40,128,.9),rgba(38,14,66,.92));color:#fff;font-weight:900;font-size:13px;line-height:1;letter-spacing:-.2px;white-space:nowrap;
+  border:1.5px solid rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 4px 10px rgba(8,0,24,.42);
+  -webkit-tap-highlight-color:transparent;transition:transform .12s,background .2s,color .2s,box-shadow .2s}
+.fs-btn:active{transform:scale(.95)}
+.fs-btn .fs-ic{font-size:17px;line-height:1;display:block}
+.fs-btn .fs-lb{display:block}
+.fs-btn.on{background:linear-gradient(180deg,#ffe58a,#ffb020);color:#5a3200;border-color:rgba(255,255,255,.78);box-shadow:0 4px 12px rgba(255,150,40,.42),inset 0 1px 0 rgba(255,255,255,.72)}
+@media (orientation:landscape) and (max-height:540px){
+  #gameView{position:static}
+  #boardWrap{position:static}
+  .fs-btn{top:-46px;left:50%;right:auto;transform:translateX(-50%)}
+  .fs-btn:active{transform:translateX(-50%) scale(.95)}
+}
+@media (max-height:700px) and (orientation:portrait){
+  .fs-btn{top:-4px;font-size:12px;padding:0 11px 0 9px;gap:4px}
+  .fs-btn .fs-ic{font-size:15px}
+}
+html.fs-native{background:#140727}
+html.fs-pseudo{background:#140727}
+html.fs-pseudo #app{position:fixed;inset:0;max-width:none;z-index:50}
+/* 3) 모달 내부 우상단 닫기 × (44px) */
+.modal-close-x{width:44px;height:44px;right:10px;top:10px;z-index:7;background:#fff;color:#a03a76;box-shadow:0 2px 0 #e2bfd6,0 4px 10px rgba(120,40,90,.18)}
+.modal-close-x svg{width:18px;height:18px}
+.modal-close-x:active{transform:translateY(1px)}
+.modal-body h2[id="modalTitle"]{padding-left:24px;padding-right:24px}
+/* 4) 젤리 하우스: 방 위 핀 제거 + 하단 가구 목록 탭 */
+.hp-furn-h{display:flex;align-items:center;gap:6px;margin:7px 0 0;font-size:11px;font-weight:900;color:#a07b98;letter-spacing:.1px;line-height:1.2}
+.hp-furn-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#efcbdf,rgba(239,203,223,0))}
+.hp-furn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:5px}
+.ftp{position:relative;min-width:0;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 4px;background:#fff;color:#6d4666;font-family:inherit;
+  box-shadow:0 2px 0 #ecd0df,0 3px 8px rgba(150,60,110,.12),inset 0 0 0 1.5px #f7e3ef;transition:transform .12s,box-shadow .2s,background .2s,color .2s;-webkit-tap-highlight-color:transparent}
+.ftp:active{transform:translateY(1px) scale(.98)}
+.ftp-ic{width:18px;height:18px;flex:none;display:grid;place-items:center}
+.ftp-ic svg{width:100%;height:100%;display:block}
+.ftp-nm{font-size:12px;font-weight:900;line-height:1;letter-spacing:-.3px;white-space:nowrap}
+.ftp.sel{background:linear-gradient(180deg,#ff7fb1,#ff3f88);color:#fff;box-shadow:0 3px 9px rgba(255,63,136,.42),inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.ftp.locked{background:#f4eaf1;color:#a58fa0;box-shadow:inset 0 0 0 1px #e9d5e2}
+.ftp.locked .ftp-ic svg{filter:grayscale(1);opacity:.45}
+.ftp .sl-lock{position:absolute;right:4px;top:4px;width:11px;height:11px;color:#9d84a0;display:block}
+.ftp .sl-lock svg{width:100%;height:100%;filter:none;opacity:1}
+.ftp.sel .sl-lock{color:#fff}
+.ftp-upg{position:absolute;right:5px;top:5px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff8cf,#ffcf45 55%,#ff9a24);box-shadow:0 1px 3px rgba(120,60,0,.5),inset 0 0 0 1px #fff}
+.opt{padding:0 0 6px}
+.opt-name{min-height:1.3em;padding-top:5px}
+.opt-sub{margin-top:0}
+.house-panel{padding:10px 12px 10px}
+.hp-bar{height:6px;margin:6px 0 7px}
+.opt.picked{animation:optPick .42s cubic-bezier(.2,1.4,.4,1)}
+@keyframes optPick{0%{transform:scale(1)}35%{transform:scale(1.05)}100%{transform:scale(1)}}
+.rs-fx{position:absolute;left:0;top:-8.8%;width:100%;height:117.6%;pointer-events:none;z-index:4}
+.rs-fx::before,.rs-fx::after{content:"";position:absolute;left:var(--x,50%);top:var(--y,50%);opacity:0;transform:translate(-50%,-50%);border-radius:50%}
+.rs-fx::before{width:36%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(255,220,240,.42) 42%,rgba(255,220,240,0) 72%)}
+.rs-fx::after{width:22%;aspect-ratio:1;border:3px solid rgba(255,240,180,.95);box-shadow:0 0 18px rgba(255,150,200,.75),inset 0 0 12px rgba(255,255,255,.55)}
+.rs-fx.play.swap::before{animation:fxGlow .72s ease-out both}
+.rs-fx.play.swap::after{animation:fxRing .72s cubic-bezier(.2,.8,.3,1) both}
+.rs-fx.play.locate::after{animation:fxRing .62s cubic-bezier(.2,.8,.3,1) both;border-color:rgba(255,255,255,.92)}
+@keyframes fxGlow{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}22%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.3)}}
+@keyframes fxRing{0%{opacity:0;transform:translate(-50%,-50%) scale(.45)}22%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.55)}}
+@media (prefers-reduced-motion:reduce){
+  .rs-fx::before,.rs-fx::after{animation:none !important;opacity:0 !important}
+  .opt.picked{animation:none}
+}
+/* 방 크기: 패널 높이에 맞춰 세로가 짧은 화면에서도 스크롤 없이 */
+@media (orientation:portrait){ #houseView #room{width:min(94vw,460px,calc((100dvh - 462px) * .8824))} }
+@media (min-width:900px){ #houseView #room{width:min(94vw,460px,calc((100dvh - 506px) * .8824))} }
+@media (orientation:portrait) and (max-height:700px){
+  #houseView #room{width:max(190px,min(67vw,400px,calc((100dvh - 448px) * .8824)))}
+  #houseView .house-panel{padding:9px 10px 9px;margin-top:6px}
+  #houseView .view-head{margin:2px 0 6px}
+  .hp-bar{margin:5px 0 6px}
+  .hp-furn-h{margin-top:5px}
+}
+@media (orientation:landscape) and (max-height:540px){
+  #houseView #room{width:min(42vw,calc((100dvh - 124px) * .8824))}
+  .hp-furn-h{margin-top:6px}
+  .hp-furn{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-top:5px}
+  .ftp{height:44px;flex-direction:column;gap:2px;padding:0 2px}
+  .ftp-ic{width:16px;height:16px}
+  .ftp-nm{font-size:10.5px}
+  .ftp .sl-lock{width:10px;height:10px;right:3px;top:3px}
+  .ftp-upg{right:4px;top:4px}
+  .opt-thumb{aspect-ratio:2/1}
+}
+</style>
 </head>
 <body>
 <div id="bg" aria-hidden="true"></div>
@@ -527,6 +640,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
 
     <section id="gameView" aria-label="게임 화면">
       <div id="boardWrap">
+        <button class="fs-btn" id="fsBtn" type="button" aria-pressed="false" aria-label="전체화면"><span class="fs-ic" aria-hidden="true">⛶</span><span class="fs-lb">전체화면</span></button>
         <div id="boardFrame">
           <canvas id="boardCanvas" width="640" height="640" tabindex="0" role="application" aria-label="8x8 젤리 보드. 방향키로 칸을 옮기고 Enter 또는 Space로 젤리를 선택하고 바꿀 수 있어요."></canvas>
           <div id="modeBanner" role="status"></div>
@@ -585,7 +699,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
           <div class="rs-glow" aria-hidden="true"></div>
           <div class="rs-vig" aria-hidden="true"></div>
         </div>
-        <div class="room-pins" id="roomPins"></div>
+        <div class="rs-fx" id="roomFx" aria-hidden="true"></div>
       </div>
       <div class="gpanel house-panel" id="slotPanel"></div>
     </section>
@@ -2270,10 +2384,12 @@ const Modal = {
     let content = o.html || '', ribbonHTML = '';
     const rm = content.match(/^\s*(<div class="ribbon[^"]*">[\s\S]*?<\/div>)/);
     if (rm) { ribbonHTML = rm[1]; content = content.slice(rm[0].length); }
+    if (this.dismissible && !/class="[^"]*modal-close-x/.test(content)) content = '<button class="modal-close-x" type="button" data-modal-close aria-label="닫기">' + ICONS.close + '</button>' + content;
     box.innerHTML = ribbonHTML + '<div class="modal-body">' + content + '</div>';
     box.setAttribute('aria-labelledby', o.labelledBy || 'modalTitle');
     ov.classList.add('open'); ov.setAttribute('aria-hidden', 'false');
     applyIcons(box); paintMinis(box);
+    const mc = box.querySelector('[data-modal-close]'); if (mc) mc.onclick = () => { Sound.click(); Modal.close(); };
     if (o.onMount) o.onMount(box);
     const f = box.querySelector('button:not([disabled]), [href], input:not([disabled])');
     if (f) setTimeout(() => { try { f.focus({ preventScroll: true }); } catch (e) { } }, 40);
@@ -2645,27 +2761,22 @@ function houseStats() {
   });
   return { ownedSlots, lockedSlots, ownedOpts, totalOpts, pct: Math.round(ownedOpts / totalOpts * 100) };
 }
-/* 방 렌더: 실사 배경 + 배치된 가구 레이어(교체 이미지) + 글래스 슬롯 핀 */
-function renderRoom(animateKey) {
-  const pins = $('roomPins'); if (!pins) return;
-  pins.innerHTML = '';
+/* 방 렌더: 실사 배경 + 배치된 가구 레이어(교체 이미지). 방 위 핀 없음 — 하단 '가구 목록' 탭으로 고른다 */
+let houseFxTimer = null;
+function roomFx(kind, slot) {
+  const fx = $('roomFx'); if (!fx) return;
+  if (slot) { fx.style.setProperty('--x', slot.x + '%'); fx.style.setProperty('--y', slot.y + '%'); }
+  fx.className = 'rs-fx';
+  if (!kind) return;
+  void fx.offsetWidth;
+  fx.classList.add('play', kind);
+  clearTimeout(houseFxTimer);
+  houseFxTimer = setTimeout(() => { fx.className = 'rs-fx'; }, kind === 'swap' ? 760 : 660);
+}
+function renderRoom(animateKey, fxSlot, fxKind) {
   const active = {};
   FURN.forEach(slot => {
-    const idx = placedOpt(slot), o = idx >= 0 ? slot.opts[idx] : null;
-    if (idx >= 0) active[slot.id + ':' + idx] = true;
-    const b = document.createElement('button');
-    const sel = slot === curSlot;
-    b.className = 'pin' + (o ? '' : ' locked') + (sel ? ' sel' : '') + (idx > 0 ? ' upgraded' : '');
-    b.type = 'button'; b.dataset.slot = slot.id;
-    b.style.setProperty('--x', slot.x + '%'); b.style.setProperty('--y', slot.y + '%');
-    b.innerHTML = '<span class="pin-dot">' +
-      (o ? '<span class="pin-ic">' + iconSvg(o.ic) + '</span>' : '<span class="pin-ic" aria-hidden="true">' + ICONS.lock + '</span>') +
-      (idx > 0 ? '<i class="pin-badge" aria-hidden="true"></i>' : '') +
-      '</span><span class="pin-lbl">' + slot.name + '</span>';
-    b.setAttribute('aria-label', o ? slot.name + ' · ' + o.n + ' 꾸미기' : slot.name + ' 잠김 · ' + condText(slot.opts[0].cond) + ' 해금');
-    b.setAttribute('aria-pressed', sel ? 'true' : 'false');
-    b.onclick = () => { if (curSlot !== slot) { curSlot = slot; renderRoom(); renderSlotPanel(); Sound.click(); } };
-    pins.appendChild(b);
+    const idx = placedOpt(slot); if (idx >= 0) active[slot.id + ':' + idx] = true;
   });
   document.querySelectorAll('#roomScene .rs-layer').forEach(im => {
     const on = !!active[im.dataset.k];
@@ -2678,6 +2789,7 @@ function renderRoom(animateKey) {
   const room = $('room');
   room.classList.toggle('mood-moon', lampIdx === 1);
   room.classList.toggle('mood-gold', lampIdx === 2);
+  if (fxSlot) roomFx(fxKind || 'swap', fxSlot);
   renderSlotPanel();
 }
 function renderSlotPanel() {
@@ -2691,30 +2803,35 @@ function renderSlotPanel() {
       '<span class="opt-thumb" style="background-position:' + (i * 50) + '% ' + (row * (100 / (FURN.length - 1))).toFixed(2) + '%"><i class="opt-lock" aria-hidden="true">' + ICONS.lock + '</i></span>' +
       '<span class="opt-name">' + o.n + '</span><span class="opt-sub">' + sub + '</span></button>';
   }).join('');
-  const chips = FURN.map(s => {
-    const owned = s.opts.some((o, i) => optOwned(s, i)), sel = s === slot;
-    return '<button class="schip' + (sel ? ' sel' : '') + (owned ? '' : ' locked') + '" data-slot-chip="' + s.id + '" type="button" aria-pressed="' + (sel ? 'true' : 'false') + '" aria-label="' + s.name + (owned ? '' : ' 잠김') + '">' + iconSvg(s.ic) + (owned ? '' : '<i class="sl-lock" aria-hidden="true">' + ICONS.lock + '</i>') + '</button>';
+  const tabs = FURN.map(s => {
+    const owned = s.opts.some((o, i) => optOwned(s, i)), sel = s === slot, upg = owned && placedOpt(s) > 0;
+    return '<button class="ftp' + (sel ? ' sel' : '') + (owned ? '' : ' locked') + '" role="tab" aria-selected="' + (sel ? 'true' : 'false') + '" data-slot-chip="' + s.id + '" type="button" aria-label="' + s.name + (owned ? (upg ? ' · 업그레이드 적용 중' : '') : ' · 잠김') + '">' +
+      '<span class="ftp-ic" aria-hidden="true">' + iconSvg(s.ic) + '</span><span class="ftp-nm">' + s.name + '</span>' +
+      (upg ? '<i class="ftp-upg" aria-hidden="true"></i>' : '') +
+      (owned ? '' : '<i class="sl-lock" aria-hidden="true">' + ICONS.lock + '</i>') + '</button>';
   }).join('');
   panel.innerHTML =
     '<div class="hp-head"><span class="hp-ic" aria-hidden="true">' + iconSvg(slot.ic) + '</span>' +
     '<div class="hp-title"><h3>' + slot.name + ' 꾸미기</h3><small>꾸민 가구 ' + st.ownedSlots + ' / ' + FURN.length + ' · 잠긴 자리 ' + st.lockedSlots + '</small></div>' +
     '<span class="hp-pct">완성도 ' + st.pct + '%</span></div>' +
     '<div class="hp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + st.pct + '" aria-label="집 완성도 ' + st.pct + '%"><i style="width:' + st.pct + '%"></i></div>' +
-    '<div class="opt-row">' + opts + '</div>' +
-    '<div class="hp-slots" role="group" aria-label="가구 고르기">' + chips + '</div>';
+    '<div class="opt-row" id="optRow" role="tabpanel" aria-label="' + slot.name + ' 스타일">' + opts + '</div>' +
+    '<div class="hp-furn-h">가구 목록</div>' +
+    '<div class="hp-furn" role="tablist" aria-label="가구 목록">' + tabs + '</div>';
   panel.querySelectorAll('[data-opt]').forEach(b => b.onclick = () => {
     const i = +b.dataset.opt, o = slot.opts[i];
-    if (optOwned(slot, i)) { S.home.placed[slot.id] = i; save(); renderRoom(slot.id + ':' + i); autoSubmitScore(); toast(o.n + ' 배치 완료!'); Sound.coin(); return; }
+    const pick = () => { const card = panel.querySelector('[data-opt="' + i + '"]'); if (card) card.classList.add('picked'); };
+    if (optOwned(slot, i)) { S.home.placed[slot.id] = i; save(); renderRoom(slot.id + ':' + i, slot, 'swap'); pick(); autoSubmitScore(); toast(o.n + ' 배치 완료!'); Sound.coin(); return; }
     if (o.cond.t === 'coins') {
       if (S.coins < o.cond.v) { toast('코인이 부족해요 (필요 ' + o.cond.v + '개)'); Sound.bad(); return; }
-      S.coins -= o.cond.v; S.home.bought.push(slot.id + ':' + i); S.home.placed[slot.id] = i; save(); updateCoinsUI(true); renderRoom(slot.id + ':' + i); autoSubmitScore(); toast(o.n + ' 구매·배치 완료!'); Sound.win(); return;
+      S.coins -= o.cond.v; S.home.bought.push(slot.id + ':' + i); S.home.placed[slot.id] = i; save(); updateCoinsUI(true); renderRoom(slot.id + ':' + i, slot, 'swap'); pick(); autoSubmitScore(); toast(o.n + ' 구매·배치 완료!'); Sound.win(); return;
     }
     toast('해금 조건: ' + condText(o.cond)); Sound.bad();
   });
   panel.querySelectorAll('[data-slot-chip]').forEach(b => b.onclick = () => {
     const s = FURN.find(f => f.id === b.dataset.slotChip);
     if (!s || s === curSlot) return;
-    curSlot = s; renderRoom(); renderSlotPanel(); Sound.click();
+    curSlot = s; Sound.click(); renderRoom(null, s, 'locate');
   });
 }
 function hideGrowthViews() { ['houseView', 'dexView', 'rankingView'].forEach(id => $(id).classList.remove('is-on')); }
@@ -3106,10 +3223,26 @@ document.addEventListener('keydown', e => {
 
 /* buttons */
 $('backBtn').onclick = () => { if (G && G.busy) return; Sound.click(); confirmLeave(); };
-function exitGame() {
-  Sound.click();
+function exitToSite() {
   try { if (window.parent !== window) window.parent.postMessage({ type: 'escape_room_exit', series: 'jellypop', chapter: 1 }, 'https://kidrunki.com'); } catch (e) { }
   toast('목록으로 돌아가려면 사이트의 목록 버튼을 눌러주세요');
+}
+function confirmExitGame() {
+  Modal.show({
+    html: '<div class="ribbon dark">EXIT</div><h2 id="modalTitle">게임을 나갈까요?</h2><p>지금 나가면 이번 레벨의 진행 상황은 사라지고<br>게임 목록 화면으로 이동해요.</p>' +
+      '<button class="btn mint" id="xStay" type="button">계속 플레이</button>' +
+      '<button class="btn ghost" id="xLeave" type="button">게임 나가기</button>',
+    dismissible: true, esc: 'close',
+    onMount(box) {
+      box.querySelector('#xStay').onclick = () => Modal.close();
+      box.querySelector('#xLeave').onclick = () => { Modal.close(); exitToSite(); };
+    },
+  });
+}
+function exitGame() {
+  Sound.click();
+  if (G && !G.over) { confirmExitGame(); return; }
+  exitToSite();
 }
 $('exitBtn').onclick = exitGame;
 $('soundBtn').onclick = () => { S.sound = !S.sound; save(); updateSoundUI(); if (S.sound) Sound.coin(); toast(S.sound ? '사운드 켜짐' : '사운드 꺼짐'); };
@@ -3147,10 +3280,59 @@ $('adCloseBtn').onclick = () => cancelAd('광고를 닫아 보상이 지급되�
 $('adOverlay').addEventListener('click', e => { if (e.target === $('adOverlay')) cancelAd('광고를 닫아 보상이 지급되지 않았어요'); });
 $('modalOverlay').addEventListener('click', e => { if (e.target === $('modalOverlay') && Modal.open && Modal.dismissible) Modal.close(); });
 
+/* ───────── fullscreen (⛶ 전체화면 토글) ───────── */
+const FS = { pseudo: false };
+function fsNativeEl() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+function fsActive() { return !!fsNativeEl() || FS.pseudo; }
+function fsSync() {
+  const on = fsActive(), b = $('fsBtn');
+  if (b) {
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.setAttribute('aria-label', on ? '전체화면 종료' : '전체화면');
+    const lb = b.querySelector('.fs-lb'); if (lb) lb.textContent = on ? '전체화면 종료' : '전체화면';
+  }
+  document.documentElement.classList.toggle('fs-pseudo', FS.pseudo);
+  document.documentElement.classList.toggle('fs-native', !!fsNativeEl());
+}
+function fsRelayout() { if (G) layoutBoard(); }
+function fsEnterPseudo(msg) {
+  FS.pseudo = true; fsSync();
+  if (msg) toast(msg);
+  announce('몰입 전체화면 모드로 전환했습니다');
+  requestAnimationFrame(fsRelayout);
+}
+function toggleFullscreen() {
+  Sound.click();
+  const d = document, el = d.documentElement;
+  if (fsNativeEl()) {
+    try { (d.exitFullscreen || d.webkitExitFullscreen).call(d); } catch (e) { }
+    return;
+  }
+  if (FS.pseudo) { FS.pseudo = false; fsSync(); requestAnimationFrame(fsRelayout); return; }
+  const req = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (!req) { fsEnterPseudo('이 브라우저는 전체화면을 지원하지 않아 몰입 모드로 전환했어요'); return; }
+  let p = null;
+  try { p = req.call(el, { navigationUI: 'hide' }); } catch (e) { p = null; }
+  if (p && typeof p.then === 'function') {
+    p.then(() => { fsSync(); requestAnimationFrame(fsRelayout); })
+     .catch(() => { fsEnterPseudo('전체화면이 막혀 있어 몰입 모드로 전환했어요'); });
+  } else {
+    setTimeout(() => {
+      if (!fsNativeEl() && !FS.pseudo) fsEnterPseudo('이 브라우저는 전체화면을 지원하지 않아 몰입 모드로 전환했어요');
+      else { fsSync(); fsRelayout(); }
+    }, 350);
+  }
+}
+const fsBtnEl = $('fsBtn');
+if (fsBtnEl) fsBtnEl.onclick = toggleFullscreen;
+['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => { fsSync(); requestAnimationFrame(fsRelayout); }));
+
 /* ───────── boot ───────── */
 function boot() {
   applyIcons(document);
   $('backBtn').innerHTML = ICONS.back;
+  fsSync();
   updateSoundUI();
   updateCoinsUI();
   const bl = $('bokehLayer');
