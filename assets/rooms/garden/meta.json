@@ -1,0 +1,132 @@
+{
+ "order": [
+  "g_deck",
+  "g_string",
+  "g_swing",
+  "g_bench",
+  "g_fountain",
+  "g_flower"
+ ],
+ "w": 640,
+ "h": 853,
+ "baseBytes": 136828,
+ "layers": {
+  "g_deck:1": {
+   "file": "g_deck_1.webp",
+   "x": 21,
+   "y": 542,
+   "w": 483,
+   "h": 240,
+   "bytes": 17712,
+   "px": 10.66
+  },
+  "g_deck:2": {
+   "file": "g_deck_2.webp",
+   "x": 73,
+   "y": 567,
+   "w": 370,
+   "h": 118,
+   "bytes": 6430,
+   "px": 3.74
+  },
+  "g_bench:1": {
+   "file": "g_bench_1.webp",
+   "x": 295,
+   "y": 455,
+   "w": 206,
+   "h": 159,
+   "bytes": 8258,
+   "px": 2.27
+  },
+  "g_bench:2": {
+   "file": "g_bench_2.webp",
+   "x": 295,
+   "y": 445,
+   "w": 217,
+   "h": 153,
+   "bytes": 6692,
+   "px": 1.63
+  },
+  "g_fountain:1": {
+   "file": "g_fountain_1.webp",
+   "x": 425,
+   "y": 587,
+   "w": 215,
+   "h": 130,
+   "bytes": 8232,
+   "px": 2.89
+  },
+  "g_fountain:2": {
+   "file": "g_fountain_2.webp",
+   "x": 360,
+   "y": 570,
+   "w": 280,
+   "h": 181,
+   "bytes": 12126,
+   "px": 5.17
+  },
+  "g_flower:1": {
+   "file": "g_flower_1.webp",
+   "x": 0,
+   "y": 600,
+   "w": 255,
+   "h": 253,
+   "bytes": 17356,
+   "px": 5.38
+  },
+  "g_flower:2": {
+   "file": "g_flower_2.webp",
+   "x": 0,
+   "y": 600,
+   "w": 254,
+   "h": 253,
+   "bytes": 16804,
+   "px": 8.51
+  },
+  "g_string:1": {
+   "file": "g_string_1.webp",
+   "x": 30,
+   "y": 26,
+   "w": 563,
+   "h": 171,
+   "bytes": 6274,
+   "px": 0.74
+  },
+  "g_string:2": {
+   "file": "g_string_2.webp",
+   "x": 0,
+   "y": 7,
+   "w": 602,
+   "h": 193,
+   "bytes": 13084,
+   "px": 2.83
+  },
+  "g_swing:0": {
+   "file": "g_swing_0.webp",
+   "x": 15,
+   "y": 228,
+   "w": 358,
+   "h": 431,
+   "bytes": 22048,
+   "px": 10.39
+  },
+  "g_swing:1": {
+   "file": "g_swing_1.webp",
+   "x": 17,
+   "y": 374,
+   "w": 337,
+   "h": 296,
+   "bytes": 20086,
+   "px": 8.62
+  },
+  "g_swing:2": {
+   "file": "g_swing_2.webp",
+   "x": 15,
+   "y": 341,
+   "w": 299,
+   "h": 306,
+   "bytes": 22028,
+   "px": 8.88
+  }
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "order": [
+  "k_shelf",
+  "k_light",
+  "k_plant",
+  "k_coffee",
+  "k_fridge",
+  "k_island"
+ ],
+ "w": 640,
+ "h": 853,
+ "baseBytes": 45076,
+ "layers": {
+  "k_island:1": {
+   "file": "k_island_1.webp",
+   "x": 100,
+   "y": 490,
+   "w": 383,
+   "h": 294,
+   "bytes": 18276,
+   "px": 11.39
+  },
+  "k_island:2": {
+   "file": "k_island_2.webp",
+   "x": 103,
+   "y": 516,
+   "w": 380,
+   "h": 289,
+   "bytes": 14116,
+   "px": 12.41
+  },
+  "k_fridge:1": {
+   "file": "k_fridge_1.webp",
+   "x": 425,
+   "y": 325,
+   "w": 146,
+   "h": 324,
+   "bytes": 4502,
+   "px": 6.43
+  },
+  "k_fridge:2": {
+   "file": "k_fridge_2.webp",
+   "x": 425,
+   "y": 325,
+   "w": 144,
+   "h": 320,
+   "bytes": 4192,
+   "px": 6.15
+  },
+  "k_coffee:1": {
+   "file": "k_coffee_1.webp",
+   "x": 245,
+   "y": 395,
+   "w": 87,
+   "h": 93,
+   "bytes": 2040,
+   "px": 0.69
+  },
+  "k_coffee:2": {
+   "file": "k_coffee_2.webp",
+   "x": 251,
+   "y": 395,
+   "w": 80,
+   "h": 82,
+   "bytes": 1992,
+   "px": 0.7
+  },
+  "k_shelf:1": {
+   "file": "k_shelf_1.webp",
+   "x": 247,
+   "y": 229,
+   "w": 228,
+   "h": 186,
+   "bytes": 9728,
+   "px": 4.26
+  },
+  "k_shelf:2": {
+   "file": "k_shelf_2.webp",
+   "x": 233,
+   "y": 234,
+   "w": 242,
+   "h": 159,
+   "bytes": 11152,
+   "px": 4.16
+  },
+  "k_plant:1": {
+   "file": "k_plant_1.webp",
+   "x": 0,
+   "y": 375,
+   "w": 199,
+   "h": 122,
+   "bytes": 4276,
+   "px": 1.71
+  },
+  "k_plant:2": {
+   "file": "k_plant_2.webp",
+   "x": 0,
+   "y": 375,
+   "w": 215,
+   "h": 125,
+   "bytes": 6024,
+   "px": 2.08
+  },
+  "k_light:1": {
+   "file": "k_light_1.webp",
+   "x": 215,
+   "y": 189,
+   "w": 181,
+   "h": 90,
+   "bytes": 2984,
+   "px": 1.03
+  },
+  "k_light:2": {
+   "file": "k_light_2.webp",
+   "x": 200,
+   "y": 175,
+   "w": 211,
+   "h": 109,
+   "bytes": 4982,
+   "px": 2.04
+  }
+ }
+}

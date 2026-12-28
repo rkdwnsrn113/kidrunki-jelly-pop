@@ -1,0 +1,123 @@
+{
+ "order": [
+  "b_curtain",
+  "b_wardrobe",
+  "b_bed",
+  "b_night",
+  "b_desk",
+  "b_rug"
+ ],
+ "w": 640,
+ "h": 853,
+ "baseBytes": 43490,
+ "layers": {
+  "b_bed:1": {
+   "file": "b_bed_1.webp",
+   "x": 155,
+   "y": 439,
+   "w": 317,
+   "h": 176,
+   "bytes": 10114,
+   "px": 4.86
+  },
+  "b_bed:2": {
+   "file": "b_bed_2.webp",
+   "x": 100,
+   "y": 240,
+   "w": 220,
+   "h": 360,
+   "bytes": 10798,
+   "px": 6.8
+  },
+  "b_night:1": {
+   "file": "b_night_1.webp",
+   "x": 85,
+   "y": 425,
+   "w": 85,
+   "h": 105,
+   "bytes": 2248,
+   "px": 0.92
+  },
+  "b_night:2": {
+   "file": "b_night_2.webp",
+   "x": 85,
+   "y": 427,
+   "w": 84,
+   "h": 107,
+   "bytes": 2800,
+   "px": 0.8
+  },
+  "b_wardrobe:1": {
+   "file": "b_wardrobe_1.webp",
+   "x": 480,
+   "y": 323,
+   "w": 143,
+   "h": 222,
+   "bytes": 5522,
+   "px": 4.08
+  },
+  "b_wardrobe:2": {
+   "file": "b_wardrobe_2.webp",
+   "x": 483,
+   "y": 325,
+   "w": 136,
+   "h": 220,
+   "bytes": 5282,
+   "px": 3.56
+  },
+  "b_rug:1": {
+   "file": "b_rug_1.webp",
+   "x": 0,
+   "y": 572,
+   "w": 501,
+   "h": 263,
+   "bytes": 18604,
+   "px": 10.33
+  },
+  "b_rug:2": {
+   "file": "b_rug_2.webp",
+   "x": 0,
+   "y": 555,
+   "w": 501,
+   "h": 280,
+   "bytes": 17576,
+   "px": 16.68
+  },
+  "b_curtain:1": {
+   "file": "b_curtain_1.webp",
+   "x": 246,
+   "y": 124,
+   "w": 255,
+   "h": 386,
+   "bytes": 9054,
+   "px": 5.54
+  },
+  "b_curtain:2": {
+   "file": "b_curtain_2.webp",
+   "x": 259,
+   "y": 123,
+   "w": 243,
+   "h": 387,
+   "bytes": 9248,
+   "px": 4.34
+  },
+  "b_desk:1": {
+   "file": "b_desk_1.webp",
+   "x": 480,
+   "y": 419,
+   "w": 160,
+   "h": 314,
+   "bytes": 8616,
+   "px": 3.5
+  },
+  "b_desk:2": {
+   "file": "b_desk_2.webp",
+   "x": 513,
+   "y": 419,
+   "w": 127,
+   "h": 315,
+   "bytes": 6336,
+   "px": 3.36
+  }
+ }
+}
