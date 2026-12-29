@@ -216,7 +216,7 @@ button:focus-visible,canvas:focus-visible{outline:3px solid #ffe066;outline-offs
 .shop-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:18px;background:rgba(255,255,255,.88);box-shadow:inset 0 0 0 1.5px #ffd9ec,0 3px 8px rgba(120,40,90,.1)}
 .shop-item .si-ic{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;background:linear-gradient(180deg,#ffe4f2,#ffd0e8);box-shadow:inset 0 0 0 1.5px #fff}
 .shop-item .si-ic canvas{width:36px;height:36px;display:block}
-.shop-item .si-ic svg{width:32px;height:32px;display:block}
+.shop-item .si-ic svg{width:34px;height:34px;display:block}
 .shop-item .si-info{flex:1;min-width:0}
 .shop-item .si-nm{font-weight:900;font-size:14px;color:#4a1360;display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.2}
 .shop-item .si-nm .own{font-size:10.5px;font-weight:900;color:#fff;background:linear-gradient(180deg,#ff7ab0,#ff2f7d);border-radius:999px;padding:2px 7px;white-space:nowrap}
@@ -450,7 +450,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
 .dex-card.unknown img,.dex-card.unknown .ic{filter:brightness(0) opacity(.35)}
 .chest-row{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 12px;margin-top:10px;text-align:left;box-shadow:0 3px 10px rgba(0,0,0,.08);color:#4a2545}
 .chest-row .ic{font-size:32px}
-.chest-row .info{flex:1}
+.chest-row .info{flex:1;word-break:keep-all}
 .chest-row button{border-radius:999px;padding:9px 13px;font-weight:900;font-size:13px;color:#fff;background:linear-gradient(180deg,#ff8ab8,#ff3f88);white-space:nowrap}
 .chest-row button:disabled{background:#d8c6d4}
 .rank-tabs{display:flex;gap:8px;width:min(94vw,460px);margin:12px auto 0;flex:none}
@@ -1178,11 +1178,11 @@ function drawWrappedOverlay(c, R) {
   c.save();
   for (const rot of [0, Math.PI / 2]) {
     c.save(); c.rotate(rot);
-    const w = R * 0.27;
+    const w = R * 0.20;
     const g = c.createLinearGradient(-w / 2, 0, w / 2, 0);
     g.addColorStop(0, '#a86900'); g.addColorStop(0.3, '#ffe98a'); g.addColorStop(0.55, '#ffcf3f'); g.addColorStop(1, '#9c6000');
-    c.fillStyle = 'rgba(30,0,50,.28)'; c.fillRect(-w / 2 + R * 0.05, -R * 1.5, w, R * 3);
-    c.fillStyle = g; c.fillRect(-w / 2, -R * 1.5, w, R * 3);
+    c.fillStyle = 'rgba(30,0,50,.28)'; c.fillRect(-w / 2 + R * 0.04, -R * 0.95, w, R * 1.9);
+    c.fillStyle = g; c.fillRect(-w / 2, -R * 0.95, w, R * 1.9);
     c.restore();
   }
   const kg = c.createRadialGradient(-R * 0.06, -R * 0.08, 0, 0, 0, R * 0.24);
@@ -1367,7 +1367,7 @@ function doHitstop(ms) { if (REDUCED) return; hitstopT = Math.max(hitstopT, ms);
 function addFlash(a = 0.4, rate = 2.4) { if (REDUCED) return; flash.a = Math.max(flash.a, a); flash.rate = rate; }
 function addBeam(type, idx, color) {
   if (beams.some(b => b.type === type && b.idx === idx)) return;
-  beams.push({ type, idx, color: color >= 0 ? color : 1, t: 0, ttl: 0.38 });
+  beams.push({ type, idx, color: color >= 0 ? color : 1, t: 0, ttl: 0.26 });
 }
 function addRing(x, y, radius, color, ttl = 0.45, width) {
   rings.push({ x, y, r0: GEO.cell * 0.35, r1: radius, color: color || '#ffe066', t: 0, ttl, width: width || GEO.cell * 0.16 });
@@ -2058,7 +2058,7 @@ async function resolveCascades(matches, swapPos, startCascade = 1) {
       addFloater(px, py - GEO.cell * 0.5, label, '#ffffff', GEO.cell * 0.34);
     }
     applyGravity(); syncViews(true); Sound.fall();
-    await sleep(385);
+    await sleep(330);
     matches = findMatches(); swapPos = null; cascade++;
     if (cascade > 16) break;
   }
@@ -2119,7 +2119,7 @@ async function resolveSpecialSwap(a, b, A, B) {
   showComboText(label, sub);
   await clearCells(clear, 1, [], noTrigger);
   applyGravity(); syncViews(true); Sound.fall();
-  await sleep(390);
+  await sleep(335);
 }
 
 /* ── swap attempt ── */
@@ -2264,7 +2264,7 @@ async function useBoosterAt(r, c) {
   updateHUD();
   await clearCells(clear, 1);
   applyGravity(); syncViews(true); Sound.fall();
-  await sleep(385);
+  await sleep(330);
   await resolveCascades(findMatches(), null, 1);
   updateHUD();
   await endTurn();
@@ -2626,7 +2626,7 @@ function openShop() {
       item('shuffle', '자리 이동', '보드를 다시 섞어 새 길을 만들어요') +
       item('bomb', '컬러 폭탄', '한 가지 색 젤리를 전부 지워요') +
       '<div class="shop-item"><div class="si-ic" data-ico="coin"></div><div class="si-info"><div class="si-nm">무료 코인 50개</div><div class="si-ds">광고를 보면 바로 지급돼요</div></div><div class="si-btns"><button class="mini-btn coin" type="button" data-adcoin="1">광고 보기</button></div></div>' +
-      '<div class="shop-item"><div class="si-ic" data-ico="gem"></div><div class="si-info"><div class="si-nm">코인 팩 1,000개 <span class="own">준비 중</span></div><div class="si-ds">스토어 인앱결제 SDK 연동 지점</div></div><div class="si-btns"><button class="mini-btn coin" type="button" data-iap="1">₩1,100</button></div></div>' +
+      '<div class="shop-item"><div class="si-ic" data-ico="gem"></div><div class="si-info"><div class="si-nm">코인 팩 1,000개 <span class="own">준비 중</span></div><div class="si-ds">스토어 인앱결제 SDK 연동 지점</div></div><div class="si-btns"><button class="mini-btn coin" type="button" data-iap="1" disabled style="opacity:.45;cursor:not-allowed">₩1,100</button></div></div>' +
     '</div>' +
     '<button class="btn ghost" id="shopClose" type="button">닫기</button>';
   Modal.show({
@@ -3273,7 +3273,7 @@ function renderMap() {
   const totalStars = LEVELS.reduce((a, _, i) => a + (S.stars[i] || 0), 0);
   $('statStars').textContent = totalStars + ' / ' + (LEVELS.length * 3);
   const unlocked = clamp(S.unlocked, 1, LEVELS.length);
-  $('statLevel').textContent = unlocked + ' / ' + LEVELS.length;
+  $('statLevel').textContent = LEVELS.filter((_, i) => (S.stars[i] || 0) > 0).length + ' / ' + LEVELS.length;
   const cur = unlocked - 1;
   $('playLabel').textContent = '레벨 ' + (cur + 1) + ' · ' + LEVELS[cur].name;
 
